@@ -87,28 +87,61 @@ docker compose exec -T php composer tests-coverage
 
 ## Rebuilding the assets
 
-The build requires Node 22.12 or newer. The odd Node releases 21 and 23 are not supported by
-the toolchain, so use either the 22 line from 22.12 upwards, or Node 24 and newer.
+### Requirements
 
-To rebuild the assets, latest node docker container can be used. The one is pulled automatically if you are using the
-installation method from the previous section. What is left - connect to the container, install the npm dependencies
-and run the assets building process
+> [!NOTE]
+> If the environment was prepared with `recipes/setup-development.sh`, the node container is
+> built with the correct versions, so everything is already prepared for you.
+
+Otherwise, make sure the following versions are used:
+
+- Node 26
+- npm 11.21
+
+On the SDK, set `NODE_VERSION=26` in the SDK's `.env` file and rebuild the container with
+`docker compose build node`.
+
+Everyone working on the module should use the same versions, so builds behave the same for everyone
+and upgrades happen deliberately, not whenever a container gets rebuilt.
+
+### Installing the dependencies
+
+The SDK's node container opens in the module root, so the commands can run there directly:
 
 ```shell
 make node
+npm ci
 ```
 
-Navigate to the module directory and run:
+`npm ci` installs exactly the versions from the committed `package-lock.json` and never changes the file.
+Run it after cloning, after pulling, and when switching branches.
+
+### Building
 
 ```shell
-npm install
 npm run build
 ```
-Alternatively, if you're actively developing and want changes to be applied automatically, you can enable watch mode:
+
+To rebuild automatically on CSS/SCSS and JS changes during development, start the watcher:
 
 ```shell
 npm run watch
 ```
+
+### Updating the dependencies
+
+Dependency updates are a separate change, not part of feature work:
+
+```shell
+npm outdated                  # list the outdated packages
+npm update [<package>]        # update within the ranges from package.json
+npm install <package>@latest  # move to a new major version
+npm audit fix                 # apply security fixes
+```
+
+Commit `package.json` and `package-lock.json` together in their own commit. If a merge conflict
+occurs in `package-lock.json`, resolve the conflicts in `package.json` first, then run `npm install`
+to regenerate the lock file. Do not edit the lock file by hand.
 
 ## Migration
 

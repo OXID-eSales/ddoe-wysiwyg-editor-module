@@ -32,6 +32,7 @@ perl -pi\
 
 perl -pi\
   -e 's#PHP_VERSION=.*#PHP_VERSION=8.3#g;'\
+  -e 's#NODE_VERSION=.*#NODE_VERSION=26#g;'\
   .env
 
 docker compose up --build -d php

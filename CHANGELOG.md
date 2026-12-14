@@ -4,6 +4,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [8.0.2] - Unreleased
+
+### Changed
+- Committed `package-lock.json` to pin JS development dependencies
+
 ## [8.0.1] - 2026-10-09
 
 ### Added
