@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Alt texts migration `AltTextMigrationRepositoryInterface::migrateTableField()` uses `TableField` DTO instead of separate arguments
 - Alt texts migration reports custom alt texts as `CustomAltTextTag` DTOs instead of arrays, the row key is passed to `AltTextMigrationServiceInterface::migrateAltTexts()`
 - `MigrationReportInterface::getTableField()` replaces `getTable()`, `getField()` and `getTableKey()`
+- Updated `phpunit/phpunit` from `^11.2` to `^13.4` (dev dependency)
 
 ### Fixed
 - Media urls migration CSV report escapes quotes by doubling them only, so a backslash followed by a quote in a value no longer breaks the columns
