@@ -1,6 +1,6 @@
 # Summernote WYSIWYG Editor for OXID eShop
 
-[![Development](https://github.com/OXID-eSales/ddoe-wysiwyg-editor-module/actions/workflows/trigger.yaml/badge.svg?branch=b-7.6.x)](https://github.com/OXID-eSales/ddoe-wysiwyg-editor-module/actions/workflows/trigger.yaml)
+[![Development](https://github.com/OXID-eSales/ddoe-wysiwyg-editor-module/actions/workflows/trigger.yaml/badge.svg?branch=b-7.7.x)](https://github.com/OXID-eSales/ddoe-wysiwyg-editor-module/actions/workflows/trigger.yaml)
 [![Latest Version](https://img.shields.io/packagist/v/ddoe/wysiwyg-editor-module?logo=composer&label=latest&include_prereleases&color=orange)](https://packagist.org/packages/ddoe/wysiwyg-editor-module)
 [![PHP Version](https://img.shields.io/packagist/php-v/ddoe/wysiwyg-editor-module)](https://github.com/OXID-eSales/ddoe-wysiwyg-editor-module)
 
@@ -11,7 +11,8 @@
 # Compatibility
 
 ### Versions
-* versions `8.0.x` - compatible with OXID eShop compilation 7.6.x and higher
+* versions `9.0.x` - compatible with OXID eShop compilation 7.7.x and higher
+* versions `8.0.x` - compatible with OXID eShop compilation 7.6.x
 * versions `7.0.x` - compatible with OXID eShop compilation 7.5.x and higher
 * versions `6.0.x` - compatible with OXID eShop compilation 7.4.x and higher
 * versions `5.0.x` - compatible with OXID eShop compilation 7.3.x and higher
@@ -21,6 +22,7 @@
 * versions `2.x` - compatible with OXID eShop compilation 6.0.x - 6.5.x
 
 ### Branches
+* `b-7.7.x` is compatible with OXID eShop b-7.7.x branch
 * `b-7.6.x` is compatible with OXID eShop b-7.6.x branch
 * `b-7.5.x` is compatible with OXID eShop b-7.5.x branch
 * `b-7.4.x` is compatible with OXID eShop b-7.4.x branch
@@ -34,18 +36,24 @@
 
 In order to install the module via composer run one of the following commands in commandline in your shop base directory
 (where the shop's composer.json file resides).
-* `composer require ddoe/wysiwyg-editor-module:^8.0.0`
-  to install the released version compatible with OXID eShop v7.6.x
-* `composer require ddoe/wysiwyg-editor-module:dev-b-7.6.x`
+* `composer require ddoe/wysiwyg-editor-module:^9.0.0`
+  to install the released version compatible with OXID eShop v7.7.x
+* `composer require ddoe/wysiwyg-editor-module:dev-b-7.7.x`
   to install the specific unreleased branch
 
+### Database migrations
+After installation, run the module database migrations:
+```bash
+vendor/bin/oe-console oe:database:migrate
+```
+
 ### Module activation in OXID eShop Admin
-After installation, please, activate the module in OXID eShop Admin
+After the migrations, please, activate the module in OXID eShop Admin
 `EXTENSIONS -> Modules -> "Summernote WYSIWYG Editor for OXID eShop" -> Activate`
 
 # Development installation
 The installation instructions below are shown for the current [SDK](https://github.com/OXID-eSales/docker-eshop-sdk)
-for shop 7.6. Make sure your system meets the requirements of the SDK.
+for shop 7.7. Make sure your system meets the requirements of the SDK.
 
 0. Ensure all docker containers are down to avoid port conflicts
 

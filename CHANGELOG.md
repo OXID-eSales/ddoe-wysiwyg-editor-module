@@ -6,7 +6,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [9.0.0] - Unreleased
 
+### Added
+- Support for PHP 8.6
+
 ### Changed
+- Update module to work with OXID eShop 7.7
+- Module activation no longer runs the database migrations, run `vendor/bin/oe-console oe:database:migrate` instead
 - Media urls migration interfaces use `TableField` DTO instead of separate arguments:
   - `FieldMigrationServiceInterface::migrate()`
   - `FieldMigrationRepositoryInterface::migrateTableField()`
@@ -17,6 +22,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ### Fixed
 - Media urls migration CSV report escapes quotes by doubling them only, so a backslash followed by a quote in a value no longer breaks the columns
 - Long text without spaces in the editor wraps instead of widening the editor and the admin frame [#0006776](https://bugs.oxid-esales.com/view.php?id=6776)
+
+### Removed
+- Support for PHP 8.3
 
 ## [8.0.1] - 2026-10-09
 
@@ -279,6 +287,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Smarty tags are parsed correct now
 - Correct protocol usage for image urls
 
+[9.0.0]: https://github.com/OXID-eSales/ddoe-wysiwyg-editor-module/compare/v8.0.1...b-7.7.x
 [8.0.1]: https://github.com/OXID-eSales/ddoe-wysiwyg-editor-module/compare/v8.0.0...v8.0.1
 [8.0.0]: https://github.com/OXID-eSales/ddoe-wysiwyg-editor-module/compare/v7.1.0...v8.0.0
 [7.1.1]: https://github.com/OXID-eSales/ddoe-wysiwyg-editor-module/compare/v7.1.0...v7.1.1

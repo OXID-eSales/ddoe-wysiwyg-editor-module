@@ -55,7 +55,7 @@
         }
     },
     "conflict": {
-        "oxid-esales/oxideshop-ce": "<7.5"
+        "oxid-esales/oxideshop-ce": "<7.7"
     },
     "scripts": {
         "phpcs-report": "phpcs --standard=tests/phpcs.xml --report=json --report-file=phpcs.report.json",
