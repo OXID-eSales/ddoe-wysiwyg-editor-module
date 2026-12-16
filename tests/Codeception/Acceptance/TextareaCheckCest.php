@@ -111,7 +111,7 @@ final class TextareaCheckCest
         $this->haveCmsContent($I, $loadId, $styleTag . '<p>styled content</p>');
 
         $this->openCmsContentInEditor($I, $loadId);
-        $I->click("//input[@type='submit']");
+        $this->saveAndWaitForReload($I);
 
         $savedContent = $I->grabFromDatabase('oxcontents', 'OXCONTENT', ['OXID' => md5($loadId)]);
         $I->assertStringContainsString($styleTag, $savedContent);
@@ -137,7 +137,7 @@ final class TextareaCheckCest
         $I->click($codeviewButton);
         $I->waitForElementNotVisible('.note-codable');
 
-        $I->click("//input[@type='submit']");
+        $this->saveAndWaitForReload($I);
 
         $savedContent = $I->grabFromDatabase('oxcontents', 'OXCONTENT', ['OXID' => md5($loadId)]);
         $I->assertStringContainsString($styleTag, $savedContent);
@@ -156,6 +156,13 @@ final class TextareaCheckCest
         $editorHtml = $I->executeJS("return document.querySelector('.note-editable').innerHTML;");
         $I->assertStringContainsString('seo_url', $editorHtml);
         $I->assertStringNotContainsString('%7B', $editorHtml);
+    }
+
+    private function saveAndWaitForReload(AcceptanceTester $I): void
+    {
+        $I->executeJS('window.beforeSave = true;');
+        $I->click("//input[@type='submit']");
+        $I->waitForJS('return window.beforeSave === undefined && document.readyState === "complete";', 15);
     }
 
     private function createStyleTag(): string
