@@ -30,12 +30,15 @@ class AltTextMigrationRepositoryTest extends IntegrationTestCase
     {
         $oxid = $this->insertRow($originalValue = 'original value ' . uniqid());
 
-        $serviceMock = $this->createMock(AltTextMigrationServiceInterface::class);
+        $serviceMock = $this->createStub(AltTextMigrationServiceInterface::class);
         $serviceMock->method('migrateAltTexts')
-            ->with($originalValue, $oxid)
-            ->willReturn($this->createConfiguredStub(AltTextMigrationResultInterface::class, [
-                'getContent' => $expectedValue = 'migrated value ' . uniqid(),
-            ]));
+            ->willReturnMap([[
+                $originalValue,
+                $oxid,
+                $this->createConfiguredStub(AltTextMigrationResultInterface::class, [
+                    'getContent' => $expectedValue = 'migrated value ' . uniqid(),
+                ]),
+            ]]);
 
         $sut = $this->getSut(altTextMigrationService: $serviceMock);
         $sut->migrateTableField($this->createTableFieldStub());

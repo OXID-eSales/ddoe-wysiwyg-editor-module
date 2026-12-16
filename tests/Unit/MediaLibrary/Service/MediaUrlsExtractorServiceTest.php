@@ -24,10 +24,9 @@ class MediaUrlsExtractorServiceTest extends TestCase
     {
         $input = uniqid();
 
-        $mediaParserMock = $this->createMock(MediaIdParserServiceInterface::class);
+        $mediaParserMock = $this->createStub(MediaIdParserServiceInterface::class);
         $mediaParserMock->method('parseMediaIdsFromContent')
-            ->with($input)
-            ->willReturn([$id1 = uniqid(), $id2 = uniqid()]);
+            ->willReturnMap([[$input, [$id1 = uniqid(), $id2 = uniqid()]]]);
 
         $preloadExpectation = [$id1, $id2];
         $mediaFacadeSpy = $this->createMock(MediaFacadeInterface::class);
@@ -56,14 +55,13 @@ class MediaUrlsExtractorServiceTest extends TestCase
     {
         $input = uniqid();
 
-        $mediaParserMock = $this->createMock(MediaIdParserServiceInterface::class);
+        $mediaParserMock = $this->createStub(MediaIdParserServiceInterface::class);
         $mediaParserMock->method('parseMediaIdsFromContent')
-            ->with($input)
-            ->willReturn([$id1 = uniqid(), $id2 = uniqid()]);
+            ->willReturnMap([[$input, [$id1 = uniqid(), $id2 = uniqid()]]]);
 
         $url2 = uniqid();
 
-        $mediaFacadeMock = $this->createMock(MediaFacadeInterface::class);
+        $mediaFacadeMock = $this->createStub(MediaFacadeInterface::class);
         $mediaFacadeMock->method('getMediaUrl')
             ->willReturnCallback(function (string $mediaId) use ($id2, $url2): string {
                 if ($mediaId == $id2) {
@@ -87,10 +85,9 @@ class MediaUrlsExtractorServiceTest extends TestCase
     {
         $input = uniqid();
 
-        $mediaParserMock = $this->createMock(MediaIdParserServiceInterface::class);
+        $mediaParserMock = $this->createStub(MediaIdParserServiceInterface::class);
         $mediaParserMock->method('parseMediaIdsFromContent')
-            ->with($input)
-            ->willReturn([$id1 = uniqid(), $id2 = uniqid()]);
+            ->willReturnMap([[$input, [$id1 = uniqid(), $id2 = uniqid()]]]);
 
         $mediaFacadeSpy = $this->createMock(MediaFacadeInterface::class);
         $mediaFacadeSpy->expects($this->exactly(2))

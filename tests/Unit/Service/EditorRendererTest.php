@@ -58,7 +58,7 @@ class EditorRendererTest extends TestCase
         );
 
         $expectedValue = 'someRenderedContent';
-        $templateRendererMock->method('renderTemplate')
+        $templateRendererMock->expects($this->once())->method('renderTemplate')
             ->with('@ddoewysiwyg/ddoewysiwyg', $this->anything())
             ->willReturn($expectedValue);
 
@@ -77,7 +77,7 @@ class EditorRendererTest extends TestCase
     ): void {
 
         $templateRendererSpy = $this->createMock(TemplateRendererInterface::class);
-        $htmlFilterMock = $this->createMock(HtmlFilterInterface::class);
+        $htmlFilterMock = $this->createStub(HtmlFilterInterface::class);
         $htmlFilterMock
             ->method('filter');
 
@@ -105,7 +105,7 @@ class EditorRendererTest extends TestCase
     public function testRenderCalledWithCorrectInputValues(): void
     {
         $templateRendererSpy = $this->createMock(TemplateRendererInterface::class);
-        $htmlFilterStub = $this->createMock(HtmlFilterInterface::class);
+        $htmlFilterStub = $this->createStub(HtmlFilterInterface::class);
 
         $fieldName = uniqid();
         $fieldValue = uniqid();
@@ -219,11 +219,10 @@ class EditorRendererTest extends TestCase
         $contentExample = uniqid();
 
         $filteredContent = uniqid();
-        $htmlFilterStub = $this->createMock(HtmlFilterInterface::class);
+        $htmlFilterStub = $this->createStub(HtmlFilterInterface::class);
         $htmlFilterStub
             ->method('filter')
-            ->with($contentExample)
-            ->willReturn($filteredContent);
+            ->willReturnMap([[$contentExample, $filteredContent]]);
 
         $templateRendererSpy = $this->createMock(TemplateRendererInterface::class);
         $templateRendererSpy
@@ -248,10 +247,9 @@ class EditorRendererTest extends TestCase
         $contentExample = uniqid();
 
         $expectedMediaUrls = [uniqid(), uniqid()];
-        $mediaUrlsExtractorMock = $this->createMock(MediaUrlsExtractorServiceInterface::class);
+        $mediaUrlsExtractorMock = $this->createStub(MediaUrlsExtractorServiceInterface::class);
         $mediaUrlsExtractorMock->method('getContentMediaUrls')
-            ->with($contentExample)
-            ->willReturn($expectedMediaUrls);
+            ->willReturnMap([[$contentExample, $expectedMediaUrls]]);
 
         $templateRendererSpy = $this->createMock(TemplateRendererInterface::class);
         $templateRendererSpy

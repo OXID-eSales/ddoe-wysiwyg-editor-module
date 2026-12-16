@@ -63,13 +63,14 @@ class SettingsTest extends TestCase
     public function testGetInterfaceLanguage(): void
     {
         $sut = $this->getSut(
-            shopLanguage: $shopLanguageMock = $this->createMock(Language::class)
+            shopLanguage: $shopLanguageMock = $this->createStub(Language::class)
         );
 
         $someLanguageId = rand(0, 100);
         $languageAbbreviation = uniqid();
         $shopLanguageMock->method('getTplLanguage')->willReturn($someLanguageId);
-        $shopLanguageMock->method('getLanguageAbbr')->with($someLanguageId)->willReturn($languageAbbreviation);
+        $shopLanguageMock->method('getLanguageAbbr')
+            ->willReturnMap([[$someLanguageId, $languageAbbreviation]]);
 
         $this->assertSame($languageAbbreviation, $sut->getInterfaceLanguageAbbreviation());
     }

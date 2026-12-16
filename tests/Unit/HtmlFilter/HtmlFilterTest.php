@@ -69,7 +69,7 @@ class HtmlFilterTest extends TestCase
     #[DataProvider('twigExpressionProvider')]
     public function filterKeepsTwigExpressionsInAttributesUnencoded(string $html): void
     {
-        $removerSpy = $this->createMock(HtmlRemoverInterface::class);
+        $removerSpy = $this->createStub(HtmlRemoverInterface::class);
         $filter = new HtmlFilter($removerSpy);
 
         $this->assertEquals($html, $filter->filter($html));
@@ -90,7 +90,7 @@ class HtmlFilterTest extends TestCase
         string $html,
         string $mustNotContain
     ): void {
-        $removerSpy = $this->createMock(HtmlRemoverInterface::class);
+        $removerSpy = $this->createStub(HtmlRemoverInterface::class);
         $filter = new HtmlFilter($removerSpy);
 
         $this->assertStringNotContainsString($mustNotContain, $filter->filter($html));

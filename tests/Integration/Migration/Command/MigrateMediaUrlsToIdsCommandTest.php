@@ -147,10 +147,9 @@ class MigrateMediaUrlsToIdsCommandTest extends TestCase
             ['getLines' => $summaryLines]
         );
 
-        $reporterMock = $this->createMock(MigrationReporterInterface::class);
+        $reporterMock = $this->createStub(MigrationReporterInterface::class);
         $reporterMock->method('report')
-            ->with($reportStub)
-            ->willReturn($summaryStub);
+            ->willReturnMap([[$reportStub, $summaryStub]]);
 
         $serviceStub = $this->createConfiguredStub(
             FieldMigrationServiceInterface::class,

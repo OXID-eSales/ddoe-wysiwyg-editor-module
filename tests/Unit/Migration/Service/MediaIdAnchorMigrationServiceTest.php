@@ -101,10 +101,9 @@ class MediaIdAnchorMigrationServiceTest extends TestCase
         $expected = 'some start <img src="{{oeMediaUrl(\'' . $calculatedMediaId . '\')}}" data-id="' . $calculatedMediaId . '" style="max-width: 100%;" data-source="media" class="dd-wysiwyg-media-image"> some end';
         // phpcs:enable
 
-        $facadeMock = $this->createMock(MediaIdByPathFacadeInterface::class);
+        $facadeMock = $this->createStub(MediaIdByPathFacadeInterface::class);
         $facadeMock->method('getMediaIdByPath')
-            ->with($randomSrc)
-            ->willReturn($calculatedMediaId);
+            ->willReturnMap([[$randomSrc, $calculatedMediaId]]);
 
         $sut = $this->getSut(
             mediaIdByPathFacade: $facadeMock
@@ -122,7 +121,7 @@ class MediaIdAnchorMigrationServiceTest extends TestCase
         $key = uniqid();
         $src = '/out/pictures/ddmedia/1.jpg';
 
-        $facadeMock = $this->createMock(MediaIdByPathFacadeInterface::class);
+        $facadeMock = $this->createStub(MediaIdByPathFacadeInterface::class);
         $facadeMock->method('getMediaIdByPath')->willReturn($calculatedMediaId);
 
         $sut = $this->getSut(
@@ -306,10 +305,9 @@ class MediaIdAnchorMigrationServiceTest extends TestCase
             data-source="media" class="dd-wysiwyg-media-image"> some end';
         // phpcs:enable
 
-        $facadeMock = $this->createMock(MediaIdByPathFacadeInterface::class);
+        $facadeMock = $this->createStub(MediaIdByPathFacadeInterface::class);
         $facadeMock->method('getMediaIdByPath')
-            ->with($randomSrc)
-            ->willReturn($calculatedMediaId);
+            ->willReturnMap([[$randomSrc, $calculatedMediaId]]);
 
         $sut = $this->getSut(
             mediaIdByPathFacade: $facadeMock
@@ -345,7 +343,7 @@ class MediaIdAnchorMigrationServiceTest extends TestCase
             class="dd-wysiwyg-media-image">the end';
         // phpcs:enable
 
-        $facadeMock = $this->createMock(MediaIdByPathFacadeInterface::class);
+        $facadeMock = $this->createStub(MediaIdByPathFacadeInterface::class);
         $facadeMock->method('getMediaIdByPath')
             ->willReturnMap([
                 [$randomSrc1, $calculatedMediaId1],
@@ -400,7 +398,7 @@ class MediaIdAnchorMigrationServiceTest extends TestCase
         // phpcs:enable
 
         // second src media calculation will throw an exception
-        $facadeMock = $this->createMock(MediaIdByPathFacadeInterface::class);
+        $facadeMock = $this->createStub(MediaIdByPathFacadeInterface::class);
         $facadeMock->method('getMediaIdByPath')->willReturnCallback(
             fn(string $path): string => $path === $randomSrc1 ? $calculatedMediaId1 : throw $exception
         );
@@ -441,7 +439,7 @@ class MediaIdAnchorMigrationServiceTest extends TestCase
         // phpcs:enable
 
         $facadeMock = $this->createMock(MediaIdByPathFacadeInterface::class);
-        $facadeMock->method('getMediaIdByPath')
+        $facadeMock->expects($this->once())->method('getMediaIdByPath')
             ->with($randomSrc)
             ->willThrowException($exceptionStub);
 

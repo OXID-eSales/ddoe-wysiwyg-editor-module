@@ -43,10 +43,9 @@ class FieldMigrationRepositoryTest extends IntegrationTestCase
             ['getContent' => $expectedValue]
         );
 
-        $migrationServiceMock = $this->createMock(MigrationServiceInterface::class);
+        $migrationServiceMock = $this->createStub(MigrationServiceInterface::class);
         $migrationServiceMock->method('migrateContent')
-            ->with($originalValue, $oxid)
-            ->willReturn($resultStub);
+            ->willReturnMap([[$originalValue, $oxid, $resultStub]]);
 
         $sut = new FieldMigrationRepository(
             migrationService: $migrationServiceMock,
@@ -86,10 +85,9 @@ class FieldMigrationRepositoryTest extends IntegrationTestCase
             'getReferences' => [$failedReferenceStub],
         ]);
 
-        $migrationServiceMock = $this->createMock(MigrationServiceInterface::class);
+        $migrationServiceMock = $this->createStub(MigrationServiceInterface::class);
         $migrationServiceMock->method('migrateContent')
-            ->with($unchangedContent, $oxid)
-            ->willReturn($resultStub);
+            ->willReturnMap([[$unchangedContent, $oxid, $resultStub]]);
 
         $sut = new FieldMigrationRepository(
             migrationService: $migrationServiceMock,
