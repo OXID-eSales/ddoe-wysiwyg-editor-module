@@ -37,6 +37,8 @@
     {# {{ script({ include: oViewConf.getModuleUrl('yourmodule', 'out/js/plugin.js'), priority: 1, dynamic: __oxid_include_dynamic }) }} #}
 {% endblock %}
 
+{% include "@ddoemedialibrary/di/importmap.html.twig" %}
+
 <script type="module">
     top.basefrm.mediaUrls = Object.assign(top.basefrm.mediaUrls || {}, {{ contentMediaUrls|json_encode|raw }});
     window.mediaLibraryUrl = "{{ oViewConf.getModuleUrl('ddoemedialibrary', 'out/src/js/base.min.js') }}";
