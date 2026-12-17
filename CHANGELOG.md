@@ -13,11 +13,15 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Alt texts migration `AltTextMigrationRepositoryInterface::migrateTableField()` uses `TableField` DTO instead of separate arguments
 - Alt texts migration reports custom alt texts as `CustomAltTextTag` DTOs instead of arrays, the row key is passed to `AltTextMigrationServiceInterface::migrateAltTexts()`
 - `MigrationReportInterface::getTableField()` replaces `getTable()`, `getField()` and `getTableKey()`
-- Committed `package-lock.json` to pin JS development dependencies
 
 ### Fixed
 - Media urls migration CSV report escapes quotes by doubling them only, so a backslash followed by a quote in a value no longer breaks the columns
 - Long text without spaces in the editor wraps instead of widening the editor and the admin frame [#0006776](https://bugs.oxid-esales.com/view.php?id=6776)
+
+## [8.0.2] - Unreleased
+
+### Changed
+- Committed `package-lock.json` to pin JS development dependencies
 
 ## [8.0.1] - 2026-10-09
 
